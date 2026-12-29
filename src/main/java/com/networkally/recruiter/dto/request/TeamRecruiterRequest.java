@@ -25,10 +25,8 @@ public class TeamRecruiterRequest {
     @JsonAlias({"mobile", "mobileNo"})
     private String mobileNumber;
 
-    @NotBlank(message = "Password is required")
-    @Size(min = 6, max = 64, message = "Password must be between 6 and 64 characters")
+    @Size(max = 64, message = "Password must be at most 64 characters")
     private String password;
 
-    @NotBlank(message = "Confirm password is required")
     private String confirmPassword;
 }

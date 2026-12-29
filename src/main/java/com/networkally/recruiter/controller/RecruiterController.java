@@ -38,7 +38,7 @@ public class RecruiterController {
     private final RecruiterProfileService profileService;
 
     @PostMapping("/register")
-    @Operation(summary = "Add a recruiter")
+    @Operation(summary = "Add a recruiter", description = "Saves first name, last name, email, and mobile number. Password is optional.")
     public ResponseEntity<ApiResponse<TeamRecruiter>> register(
             @RequestHeader(value = GatewayHeaders.USER_ID, required = false) String headerUserId,
             @RequestParam(value = "userId", required = false) String queryUserId,

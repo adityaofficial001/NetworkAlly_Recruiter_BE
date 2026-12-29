@@ -22,21 +22,19 @@ public class TeamRecruiterService {
     private final NotificationService notificationService;
 
     public TeamRecruiter create(String ownerUserId, TeamRecruiterRequest request) {
-        if (!request.getPassword().equals(request.getConfirmPassword())) {
-            throw new IllegalArgumentException("Passwords do not match");
-        }
         String email = Text.email(request.getEmail());
         if (teamRepository.existsByOwnerUserIdAndEmailIgnoreCase(ownerUserId, email)) {
             throw new ResourceAlreadyExistsException("A recruiter with this email already exists");
         }
-        TeamRecruiter saved = teamRepository.save(TeamRecruiter.builder()
+        TeamRecruiter recruiter = TeamRecruiter.builder()
                 .ownerUserId(ownerUserId)
                 .firstName(request.getFirstName().trim())
                 .lastName(request.getLastName().trim())
                 .email(email)
                 .mobileNumber(request.getMobileNumber().trim())
-                .passwordHash(passwordEncoder.encode(request.getPassword()))
-                .build());
+                .build();
+        applyPassword(recruiter, request.getPassword(), request.getConfirmPassword());
+        TeamRecruiter saved = teamRepository.save(recruiter);
         notificationService.push(ownerUserId, "Recruiter " + saved.getFirstName() + " " + saved.getLastName() + " was added.");
         return saved;
     }
